@@ -1,0 +1,21 @@
+# Plantilla Android
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.idea/
+.DS_Store
+/build
+/app/build
+/captures
+.externalNativeBuild
+.cxx
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+# Archivos de firma y claves (nunca subir)
+*.jks
+*.keystore
+google-services.json

@@ -1,0 +1,50 @@
+package com.udh.proyectoapp.controller;
+
+import android.os.Bundle;
+
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
+import com.udh.proyectoapp.R;
+
+/**
+ * Pantalla de inicio de sesión.
+ */
+public class LoginActivity extends BaseActivity {
+
+    private TextInputLayout tilCorreoLogin;
+    private TextInputLayout tilContrasenaLogin;
+    private TextInputEditText etCorreoLogin;
+    private TextInputEditText etContrasenaLogin;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_login);
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().hide();
+        }
+
+        tilCorreoLogin = findViewById(R.id.tilCorreoLogin);
+        tilContrasenaLogin = findViewById(R.id.tilContrasenaLogin);
+        etCorreoLogin = findViewById(R.id.etCorreoLogin);
+        etContrasenaLogin = findViewById(R.id.etContrasenaLogin);
+        MaterialButton btnIngresar = findViewById(R.id.btnIngresar);
+
+        btnIngresar.setOnClickListener(v -> iniciarSesion());
+    }
+
+    private void iniciarSesion() {
+        String correo = texto(etCorreoLogin);
+        String contrasena = texto(etContrasenaLogin);
+
+        boolean correoValido = validarCorreo(tilCorreoLogin, correo);
+        boolean contrasenaValida = validarObligatorio(tilContrasenaLogin, contrasena);
+
+        if (!correoValido || !contrasenaValida) {
+            return;
+        }
+
+        mostrarMensaje("Inicio de sesión correcto");
+    }
+}

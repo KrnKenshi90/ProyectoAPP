@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VeciShare</string>
+
+    <!-- Pantalla de inicio (login) -->
+    <string name="hint_correo">Correo electrónico</string>
+    <string name="hint_contrasena">Contraseña</string>
+    <string name="btn_ingresar">Ingresar</string>
+    <string name="btn_ir_registro">¿Eres nuevo? Crea tu cuenta</string>
+
+    <!-- Mensajes comunes y validaciones -->
+    <string name="error_campo_obligatorio">Este campo es obligatorio</string>
+    <string name="error_correo_invalido">Ingresa un correo válido</string>
+</resources>

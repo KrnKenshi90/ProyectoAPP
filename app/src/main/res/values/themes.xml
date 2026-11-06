@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Tema general de la aplicación -->
+    <style name="Theme.ProyectoAPP" parent="Theme.MaterialComponents.Light.DarkActionBar">
+        <item name="colorPrimary">@color/verde_primario</item>
+        <item name="colorPrimaryVariant">@color/verde_oscuro</item>
+        <item name="colorOnPrimary">@color/blanco</item>
+        <item name="colorSecondary">@color/verde_primario</item>
+        <item name="colorSecondaryVariant">@color/verde_oscuro</item>
+        <item name="colorOnSecondary">@color/blanco</item>
+        <item name="colorError">@color/error</item>
+        <item name="android:statusBarColor">@color/verde_oscuro</item>
+        <item name="android:windowBackground">@color/fondo</item>
+    </style>
+
+    <!-- Estilo base para sub-estilos -->
+    <style name="ProyectoAPP" />
+
+    <!-- Campo de texto con borde -->
+    <style name="ProyectoAPP.Campo" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/espacio_s</item>
+    </style>
+
+    <!-- Botón principal -->
+    <style name="ProyectoAPP.BotonPrincipal" parent="Widget.MaterialComponents.Button">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/alto_boton</item>
+        <item name="android:layout_marginTop">@dimen/espacio_l</item>
+        <item name="cornerRadius">@dimen/radio_tarjeta</item>
+    </style>
+</resources>
