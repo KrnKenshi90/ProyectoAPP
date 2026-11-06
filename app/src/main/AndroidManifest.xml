@@ -27,5 +27,10 @@
             android:parentActivityName=".controller.LoginActivity"
             android:windowSoftInputMode="adjustResize" />
 
+        <activity
+            android:name=".controller.MainActivity"
+            android:exported="false"
+            android:label="@string/titulo_inicio" />
+
     </application>
 </manifest>

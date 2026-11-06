@@ -1,0 +1,124 @@
+package com.udh.proyectoapp.controller;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.Spinner;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
+import com.udh.proyectoapp.R;
+import com.udh.proyectoapp.model.DatosEjemplo;
+import com.udh.proyectoapp.model.Publicacion;
+import com.udh.proyectoapp.model.Usuario;
+import com.udh.proyectoapp.view.PublicacionAdapter;
+
+import java.util.List;
+
+// Pantalla principal: lista de publicaciones del barrio en un RecyclerView (CU6),
+// filtro por categoría (CU7) y menú de opciones para navegar.
+public class MainActivity extends BaseActivity {
+
+    private PublicacionAdapter adaptador;
+    private TextView tvContadorResultados;
+    private TextView tvSinResultados;
+    private String correoUsuario;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        Usuario usuario = DatosEjemplo.obtenerUsuarioActual();
+
+        // Se recibe el dato enviado con putExtra desde LoginActivity
+        correoUsuario = getIntent().getStringExtra(LoginActivity.EXTRA_CORREO);
+        if (correoUsuario == null) {
+            correoUsuario = usuario.getCorreo();
+        }
+
+        TextView tvBienvenida = findViewById(R.id.tvBienvenida);
+        TextView tvBarrio = findViewById(R.id.tvBarrio);
+        tvBienvenida.setText(getString(R.string.formato_bienvenida, correoUsuario));
+        tvBarrio.setText(getString(R.string.formato_barrio, usuario.getBarrio()));
+
+        tvContadorResultados = findViewById(R.id.tvContadorResultados);
+        tvSinResultados = findViewById(R.id.tvSinResultados);
+
+        // RecyclerView con datos de ejemplo obtenidos del modelo
+        RecyclerView rvPublicaciones = findViewById(R.id.rvPublicaciones);
+        rvPublicaciones.setLayoutManager(new LinearLayoutManager(this));
+        adaptador = new PublicacionAdapter(DatosEjemplo.obtenerPublicaciones(), this::abrirDetalle);
+        rvPublicaciones.setAdapter(adaptador);
+
+        Spinner spFiltroCategoria = findViewById(R.id.spFiltroCategoria);
+        configurarSpinner(spFiltroCategoria, R.array.filtro_categorias);
+        spFiltroCategoria.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                String categoria = position == 0 ? null : parent.getItemAtPosition(position).toString();
+                aplicarFiltro(categoria);
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+                aplicarFiltro(null);
+            }
+        });
+
+        ExtendedFloatingActionButton fabPublicar = findViewById(R.id.fabPublicar);
+        // TEMPORAL (se activa en el commit 7)
+        // fabPublicar.setOnClickListener(v -> startActivity(new Intent(this, PublicarActivity.class)));
+    }
+
+    private void aplicarFiltro(String categoria) {
+        List<Publicacion> resultado = DatosEjemplo.filtrarPorCategoria(categoria);
+        adaptador.actualizarLista(resultado);
+        tvContadorResultados.setText(getResources().getQuantityString(
+                R.plurals.resultados_encontrados, resultado.size(), resultado.size()));
+        tvSinResultados.setVisibility(resultado.isEmpty() ? View.VISIBLE : View.GONE);
+    }
+
+    // Al pulsar un elemento de la lista se abre el detalle enviando sus datos.
+    private void abrirDetalle(Publicacion publicacion) {
+        // TEMPORAL (se activa en el commit 5)
+        // startActivity(DetallePublicacionActivity.crearIntent(this, publicacion));
+    }
+
+    // ---------- Menú de opciones (res/menu/menu_principal.xml) ----------
+
+    /* TEMPORAL (se activa en el commit 8)
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.menu_principal, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        int id = item.getItemId();
+        if (id == R.id.action_publicar) {
+            startActivity(new Intent(this, PublicarActivity.class));
+            return true;
+        } else if (id == R.id.action_perfil) {
+            Intent intent = new Intent(this, PerfilActivity.class);
+            intent.putExtra(LoginActivity.EXTRA_CORREO, correoUsuario);
+            startActivity(intent);
+            return true;
+        } else if (id == R.id.action_cerrar_sesion) {
+            Intent intent = new Intent(this, LoginActivity.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+    */
+}

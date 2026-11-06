@@ -3,6 +3,7 @@
     <string name="app_name">VeciShare</string>
 
     <!-- Títulos de las Activities -->
+    <string name="titulo_inicio">Publicaciones del barrio</string>
     <string name="titulo_registro">Crear cuenta</string>
 
     <!-- Pantalla de inicio (login) -->
@@ -24,6 +25,31 @@
     <string name="switch_notificaciones">Recibir avisos de solicitudes y mensajes</string>
     <string name="check_terminos">Acepto el tratamiento de mis datos personales (Ley N.° 29733)</string>
     <string name="btn_registrar">Registrarme</string>
+
+    <!-- Pantalla principal -->
+    <string name="formato_bienvenida">Hola, %1$s</string>
+    <string name="formato_barrio">Barrio: %1$s · vecino verificado</string>
+    <string name="etiqueta_filtrar_categoria">Categoría:</string>
+    <string name="sin_resultados">No hay publicaciones en esta categoría todavía.</string>
+    <string name="accion_publicar">Publicar</string>
+    <plurals name="resultados_encontrados">
+        <item quantity="one">%1$d publicación encontrada</item>
+        <item quantity="other">%1$d publicaciones encontradas</item>
+    </plurals>
+
+    <!-- Fila del RecyclerView -->
+    <string name="formato_categoria_distancia">%1$s · a %2$d m</string>
+    <string name="formato_propietario">Publica: %1$s</string>
+    <string name="formato_reputacion">★ %1$.1f</string>
+
+    <!-- Modalidades y estados -->
+    <string name="modalidad_prestamo">Préstamo</string>
+    <string name="modalidad_intercambio">Intercambio</string>
+    <string name="modalidad_donacion">Donación</string>
+    <string name="estado_disponible">Disponible</string>
+    <string name="estado_reservado">Reservado</string>
+    <string name="estado_prestado">Prestado</string>
+    <string name="estado_pausada">Pausada</string>
 
     <!-- Mensajes comunes y validaciones -->
     <string name="error_campo_obligatorio">Este campo es obligatorio</string>

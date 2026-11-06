@@ -10,4 +10,15 @@
         <item>Cayhuayna</item>
         <item>Aparicio Pomares</item>
     </string-array>
+
+    <!-- Filtro de la lista (posición 0 = todas) -->
+    <string-array name="filtro_categorias">
+        <item>Todas las categorías</item>
+        <item>Herramientas</item>
+        <item>Hogar</item>
+        <item>Deportes y camping</item>
+        <item>Libros</item>
+        <item>Bebés y niños</item>
+        <item>Servicios</item>
+    </string-array>
 </resources>

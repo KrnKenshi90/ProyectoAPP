@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pantalla principal con el RecyclerView de publicaciones -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/llCabecera"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/verde_primario"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/espacio_m"
+            android:paddingTop="@dimen/espacio_s"
+            android:paddingEnd="@dimen/espacio_m"
+            android:paddingBottom="@dimen/espacio_m">
+
+            <TextView
+                android:id="@+id/tvBienvenida"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/blanco"
+                android:textSize="@dimen/texto_subtitulo"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvBarrio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/texto_sobre_primario"
+                android:textSize="@dimen/texto_pequeno" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llFiltros"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/espacio_m"
+            android:paddingTop="@dimen/espacio_s"
+            android:paddingEnd="@dimen/espacio_m">
+
+            <TextView
+                android:id="@+id/tvEtiquetaFiltro"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/etiqueta_filtrar_categoria"
+                android:textColor="@color/verde_oscuro"
+                android:textStyle="bold" />
+
+            <Spinner
+                android:id="@+id/spFiltroCategoria"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="@dimen/espacio_s"
+                android:layout_weight="1" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvContadorResultados"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/espacio_m"
+            android:paddingEnd="@dimen/espacio_m"
+            android:paddingBottom="@dimen/espacio_xs"
+            android:textColor="@color/texto_secundario"
+            android:textSize="@dimen/texto_pequeno" />
+
+        <TextView
+            android:id="@+id/tvSinResultados"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:padding="@dimen/espacio_xl"
+            android:text="@string/sin_resultados"
+            android:textColor="@color/texto_secundario"
+            android:visibility="gone" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvPublicaciones"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:paddingBottom="88dp" />
+    </LinearLayout>
+
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/fabPublicar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="@dimen/espacio_m"
+        android:text="@string/accion_publicar"
+        app:icon="@drawable/ic_agregar" />
+</FrameLayout>

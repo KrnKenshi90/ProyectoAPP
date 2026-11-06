@@ -4,14 +4,27 @@
     <color name="verde_primario">#00796B</color>
     <color name="verde_oscuro">#004D40</color>
     <color name="ambar">#FFB300</color>
+    <color name="ambar_oscuro">#B26A00</color>
     <color name="blanco">#FFFFFF</color>
     <color name="negro">#000000</color>
 
     <!-- Fondos y textos -->
     <color name="fondo">#F4F7F6</color>
+    <color name="fondo_tarjeta">#FFFFFF</color>
     <color name="texto_principal">#212121</color>
     <color name="texto_secundario">#616161</color>
+    <color name="texto_sobre_primario">#E0F2F1</color>
     <color name="error">#C62828</color>
+
+    <!-- Estados de publicación -->
+    <color name="estado_disponible">#2E7D32</color>
+    <color name="estado_reservado">#EF6C00</color>
+    <color name="estado_prestado">#1565C0</color>
+
+    <!-- Fondos de etiquetas de modalidad -->
+    <color name="chip_prestamo">#D6EAFE</color>
+    <color name="chip_intercambio">#FFE8BF</color>
+    <color name="chip_donacion">#D6F1DA</color>
 
     <color name="ic_launcher_background">#00796B</color>
 </resources>

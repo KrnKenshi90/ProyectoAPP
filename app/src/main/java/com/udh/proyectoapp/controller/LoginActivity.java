@@ -9,8 +9,9 @@ import com.google.android.material.textfield.TextInputLayout;
 import com.udh.proyectoapp.R;
 
 // Pantalla de inicio de sesión
-
 public class LoginActivity extends BaseActivity {
+
+    public static final String EXTRA_CORREO = "com.udh.proyectoapp.EXTRA_CORREO";
 
     private TextInputLayout tilCorreoLogin;
     private TextInputLayout tilContrasenaLogin;
@@ -49,6 +50,10 @@ public class LoginActivity extends BaseActivity {
             return;
         }
 
-        mostrarMensaje("Inicio de sesión correcto");
+        // Flujo con putExtra: se envía el correo a la pantalla principal
+        Intent intent = new Intent(this, MainActivity.class);
+        intent.putExtra(EXTRA_CORREO, correo);
+        startActivity(intent);
+        finish(); // Atrás desde la lista no debe volver al login
     }
 }
