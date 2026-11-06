@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Barrios / urbanizaciones (la posición 0 es la indicación) -->
+    <string-array name="barrios">
+        <item>Selecciona tu barrio</item>
+        <item>Paucarbamba</item>
+        <item>Cercado de Huánuco</item>
+        <item>Las Moras</item>
+        <item>Llicua</item>
+        <item>Cayhuayna</item>
+        <item>Aparicio Pomares</item>
+    </string-array>
+</resources>

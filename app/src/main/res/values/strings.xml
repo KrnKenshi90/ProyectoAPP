@@ -2,13 +2,37 @@
 <resources>
     <string name="app_name">VeciShare</string>
 
+    <!-- Títulos de las Activities -->
+    <string name="titulo_registro">Crear cuenta</string>
+
     <!-- Pantalla de inicio (login) -->
     <string name="hint_correo">Correo electrónico</string>
     <string name="hint_contrasena">Contraseña</string>
     <string name="btn_ingresar">Ingresar</string>
     <string name="btn_ir_registro">¿Eres nuevo? Crea tu cuenta</string>
 
+    <!-- Registro -->
+    <string name="indicacion_registro">Completa tus datos. El administrador de tu barrio verificará que eres residente antes de que puedas publicar o solicitar.</string>
+    <string name="hint_nombre">Nombre completo</string>
+    <string name="hint_contrasena_nueva">Crea una contraseña</string>
+    <string name="helper_contrasena">Mínimo 6 caracteres</string>
+    <string name="hint_confirmar_contrasena">Repite la contraseña</string>
+    <string name="hint_direccion">Dirección de tu vivienda</string>
+    <string name="helper_direccion">Solo la verá el administrador; nunca se muestra a otros vecinos.</string>
+    <string name="etiqueta_barrio">Barrio o urbanización</string>
+    <string name="error_seleccionar_barrio">Selecciona tu barrio</string>
+    <string name="switch_notificaciones">Recibir avisos de solicitudes y mensajes</string>
+    <string name="check_terminos">Acepto el tratamiento de mis datos personales (Ley N.° 29733)</string>
+    <string name="btn_registrar">Registrarme</string>
+
     <!-- Mensajes comunes y validaciones -->
     <string name="error_campo_obligatorio">Este campo es obligatorio</string>
     <string name="error_correo_invalido">Ingresa un correo válido</string>
+    <string name="error_revisa_formulario">Revisa los campos marcados en rojo</string>
+    <string name="error_aceptar_terminos">Debes aceptar el tratamiento de datos personales</string>
+    <string name="error_contrasena_corta">Debe tener al menos %1$d caracteres</string>
+    <string name="error_contrasenas_distintas">Las contraseñas no coinciden</string>
+    <string name="notificaciones_activadas">avisos activados</string>
+    <string name="notificaciones_desactivadas">avisos desactivados</string>
+    <string name="msg_registro_ok">¡Gracias, %1$s! Tu registro en %2$s quedó pendiente de verificación (%3$s).</string>
 </resources>

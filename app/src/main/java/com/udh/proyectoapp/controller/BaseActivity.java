@@ -1,8 +1,13 @@
 package com.udh.proyectoapp.controller;
 
 import android.util.Patterns;
+import android.view.View;
+import android.widget.ArrayAdapter;
+import android.widget.Spinner;
+import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.ArrayRes;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -10,13 +15,10 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import com.udh.proyectoapp.R;
 
-/**
- * Activity base con utilidades comunes:
- * botón Atrás en la barra y validaciones de campos de texto.
- */
+// Activity base con utilidades comunes:botón Atrás en la barra, validaciones y configuración de Spinners
 public abstract class BaseActivity extends AppCompatActivity {
 
-    /** Muestra la flecha "Atrás" en la ActionBar. */
+    // Muestra la flecha "Atrás" en la ActionBar.
     protected void habilitarBotonAtras() {
         ActionBar actionBar = getSupportActionBar();
         if (actionBar != null) {
@@ -56,5 +58,19 @@ public abstract class BaseActivity extends AppCompatActivity {
             return false;
         }
         return true;
+    }
+
+    // La posición 0 de los Spinners es el texto "Selecciona…"
+    protected boolean validarSeleccion(Spinner spinner, TextView tvError) {
+        boolean valido = spinner.getSelectedItemPosition() > 0;
+        tvError.setVisibility(valido ? View.GONE : View.VISIBLE);
+        return valido;
+    }
+
+    protected void configurarSpinner(Spinner spinner, @ArrayRes int arregloRes) {
+        ArrayAdapter<CharSequence> adaptador = ArrayAdapter.createFromResource(
+                this, arregloRes, android.R.layout.simple_spinner_item);
+        adaptador.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinner.setAdapter(adaptador);
     }
 }

@@ -20,5 +20,12 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".controller.RegistroActivity"
+            android:exported="false"
+            android:label="@string/titulo_registro"
+            android:parentActivityName=".controller.LoginActivity"
+            android:windowSoftInputMode="adjustResize" />
+
     </application>
 </manifest>

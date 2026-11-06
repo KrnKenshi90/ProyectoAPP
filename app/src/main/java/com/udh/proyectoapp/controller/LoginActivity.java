@@ -1,5 +1,6 @@
 package com.udh.proyectoapp.controller;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import com.google.android.material.button.MaterialButton;
@@ -7,9 +8,8 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import com.udh.proyectoapp.R;
 
-/**
- * Pantalla de inicio de sesión.
- */
+// Pantalla de inicio de sesión
+
 public class LoginActivity extends BaseActivity {
 
     private TextInputLayout tilCorreoLogin;
@@ -30,8 +30,12 @@ public class LoginActivity extends BaseActivity {
         etCorreoLogin = findViewById(R.id.etCorreoLogin);
         etContrasenaLogin = findViewById(R.id.etContrasenaLogin);
         MaterialButton btnIngresar = findViewById(R.id.btnIngresar);
+        MaterialButton btnIrRegistro = findViewById(R.id.btnIrRegistro);
 
         btnIngresar.setOnClickListener(v -> iniciarSesion());
+        // Intent explícito hacia el formulario de registro
+        btnIrRegistro.setOnClickListener(v ->
+                startActivity(new Intent(this, RegistroActivity.class)));
     }
 
     private void iniciarSesion() {
