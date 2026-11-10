@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/espacio_m">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/indicacion_publicar"
+            android:textColor="@color/texto_secundario"
+            android:textSize="@dimen/texto_normal" />
+
+        <!-- Control 1: EditText (Título) -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilTituloPub"
+            style="@style/ProyectoAPP.Campo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_m"
+            android:hint="@string/hint_titulo_pub">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etTituloPub"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapSentences"
+                android:maxLines="1" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Control 2: Spinner (Categoría) -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_m"
+            android:text="@string/etiqueta_categoria"
+            android:textColor="@color/texto_principal"
+            android:textSize="@dimen/texto_subtitulo"
+            android:textStyle="bold" />
+
+        <Spinner
+            android:id="@+id/spCategoriaPub"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="@dimen/espacio_xs" />
+
+        <TextView
+            android:id="@+id/tvErrorCategoriaPub"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/error_campo_obligatorio"
+            android:textColor="@color/error"
+            android:textSize="@dimen/texto_pequeno"
+            android:visibility="gone" />
+
+        <!-- Control 3: RadioGroup / RadioButton (Modalidad) -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_m"
+            android:text="@string/etiqueta_modalidad"
+            android:textColor="@color/texto_principal"
+            android:textSize="@dimen/texto_subtitulo"
+            android:textStyle="bold" />
+
+        <RadioGroup
+            android:id="@+id/rgModalidadPub"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_xs"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rbPrestamoPub"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:checked="true"
+                android:text="@string/radio_prestamo" />
+
+            <RadioButton
+                android:id="@+id/rbIntercambioPub"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/radio_intercambio" />
+
+            <RadioButton
+                android:id="@+id/rbDonacionPub"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/radio_donacion" />
+        </RadioGroup>
+
+        <!-- Control 1 (adicional): EditText (Descripción) -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilDescripcionPub"
+            style="@style/ProyectoAPP.Campo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_m"
+            android:hint="@string/hint_descripcion_pub">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etDescripcionPub"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textMultiLine"
+                android:minLines="3" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Control 1 (adicional): EditText (Estado de conservación) -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilConservacionPub"
+            style="@style/ProyectoAPP.Campo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_s"
+            android:hint="@string/hint_conservacion">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etConservacionPub"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapSentences"
+                android:maxLines="1" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Control 4: Button (Guardar / Publicar) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnGuardarPub"
+            style="@style/ProyectoAPP.BotonPrincipal"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/alto_boton"
+            android:layout_marginTop="@dimen/espacio_l"
+            android:text="@string/btn_guardar_publicacion" />
+
+    </LinearLayout>
+</ScrollView>
