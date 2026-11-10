@@ -42,6 +42,14 @@
     <string name="formato_propietario">Publica: %1$s</string>
     <string name="formato_reputacion">★ %1$.1f</string>
 
+    <!-- Detalle de Publicación -->
+    <string name="titulo_detalle">Detalle de la publicación</string>
+    <string name="etiqueta_descripcion">Descripción</string>
+    <string name="etiqueta_conservacion">Estado de conservación: %1$s</string>
+    <string name="etiqueta_duracion">Duración máxima: %1$d días</string>
+    <string name="btn_solicitar">Solicitar / Contactar al vecino</string>
+    <string name="msg_solicitud_enviada">Has enviado un mensaje a %1$s.</string>
+
     <!-- Modalidades y estados -->
     <string name="modalidad_prestamo">Préstamo</string>
     <string name="modalidad_intercambio">Intercambio</string>

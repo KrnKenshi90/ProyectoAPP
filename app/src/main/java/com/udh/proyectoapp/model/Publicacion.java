@@ -1,7 +1,9 @@
 package com.udh.proyectoapp.model;
 
+import java.io.Serializable;
+
 // Clase del dominio que representa un artículo o servicio publicado por un vecino
-public class Publicacion {
+public class Publicacion implements Serializable {
 
     private final String id;
     private final String titulo;
