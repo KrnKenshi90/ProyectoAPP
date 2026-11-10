@@ -38,5 +38,12 @@
             android:label="@string/titulo_detalle"
             android:parentActivityName=".controller.MainActivity" />
 
+        <activity
+            android:name=".controller.PublicarActivity"
+            android:exported="false"
+            android:label="@string/titulo_publicar"
+            android:parentActivityName=".controller.MainActivity"
+            android:windowSoftInputMode="adjustResize" />
+
     </application>
 </manifest>
