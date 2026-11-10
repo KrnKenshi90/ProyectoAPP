@@ -30,6 +30,7 @@ public class DetallePublicacionActivity extends BaseActivity {
         setContentView(R.layout.activity_detalle_publicacion);
         habilitarBotonAtras();
 
+        @SuppressWarnings("deprecation")
         Publicacion publicacion = (Publicacion) getIntent().getSerializableExtra(EXTRA_PUBLICACION);
         if (publicacion == null) {
             finish();
