@@ -69,6 +69,10 @@
     <string name="menu_perfil">Mi perfil</string>
     <string name="menu_cerrar_sesion">Cerrar sesión</string>
 
+    <!-- Pantalla Perfil -->
+    <string name="titulo_perfil">Mi perfil de vecino</string>
+    <string name="etiqueta_biografia">Biografía:</string>
+
     <!-- Modalidades y estados -->
     <string name="modalidad_prestamo">Préstamo</string>
     <string name="modalidad_intercambio">Intercambio</string>

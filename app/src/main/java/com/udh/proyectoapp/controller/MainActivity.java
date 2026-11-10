@@ -92,7 +92,6 @@ public class MainActivity extends BaseActivity {
 
     // ---------- Menú de opciones (res/menu/menu_principal.xml) ----------
 
-    /* TEMPORAL (se activa en el commit 8)
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_principal, menu);
@@ -118,5 +117,4 @@ public class MainActivity extends BaseActivity {
         }
         return super.onOptionsItemSelected(item);
     }
-    */
 }

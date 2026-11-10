@@ -45,5 +45,11 @@
             android:parentActivityName=".controller.MainActivity"
             android:windowSoftInputMode="adjustResize" />
 
+        <activity
+            android:name=".controller.PerfilActivity"
+            android:exported="false"
+            android:label="@string/titulo_perfil"
+            android:parentActivityName=".controller.MainActivity" />
+
     </application>
 </manifest>
