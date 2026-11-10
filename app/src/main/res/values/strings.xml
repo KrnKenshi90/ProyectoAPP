@@ -50,6 +50,20 @@
     <string name="btn_solicitar">Solicitar / Contactar al vecino</string>
     <string name="msg_solicitud_enviada">Has enviado un mensaje a %1$s.</string>
 
+    <!-- Formulario de Nueva Publicación -->
+    <string name="titulo_publicar">Nueva publicación</string>
+    <string name="indicacion_publicar">Completa los datos del artículo o servicio que deseas compartir con tus vecinos.</string>
+    <string name="hint_titulo_pub">Título del artículo o servicio</string>
+    <string name="hint_descripcion_pub">Descripción detallada</string>
+    <string name="etiqueta_categoria">Categoría</string>
+    <string name="etiqueta_modalidad">Modalidad de compartir</string>
+    <string name="radio_prestamo">Préstamo</string>
+    <string name="radio_intercambio">Intercambio</string>
+    <string name="radio_donacion">Donación</string>
+    <string name="hint_conservacion">Estado de conservación (ej. Como nuevo, Usado)</string>
+    <string name="btn_guardar_publicacion">Publicar en el barrio</string>
+    <string name="msg_publicacion_creada">¡Publicación \"%1$s\" creada con éxito!</string>
+
     <!-- Modalidades y estados -->
     <string name="modalidad_prestamo">Préstamo</string>
     <string name="modalidad_intercambio">Intercambio</string>
