@@ -15,10 +15,10 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import com.udh.proyectoapp.R;
 
-// Activity base con utilidades comunes:botón Atrás en la barra, validaciones y configuración de Spinners
+// Clase base abstracta que centraliza utilidades comunes para todas las Activities del proyecto (Arquitectura MVC)
 public abstract class BaseActivity extends AppCompatActivity {
 
-    // Muestra la flecha "Atrás" en la ActionBar.
+    // Habilita y muestra la flecha de navegación "Atrás" en la barra superior (ActionBar)
     protected void habilitarBotonAtras() {
         ActionBar actionBar = getSupportActionBar();
         if (actionBar != null) {
@@ -26,20 +26,24 @@ public abstract class BaseActivity extends AppCompatActivity {
         }
     }
 
+    // Maneja la acción al presionar la flecha "Atrás" en la barra superior
     @Override
     public boolean onSupportNavigateUp() {
         getOnBackPressedDispatcher().onBackPressed();
         return true;
     }
 
+    // Muestra un mensaje flotante rápido (Toast) en pantalla
     protected void mostrarMensaje(String mensaje) {
         Toast.makeText(this, mensaje, Toast.LENGTH_LONG).show();
     }
 
+    // Extrae el texto limpio y sin espacios de un campo de texto (TextInputEditText)
     protected String texto(TextInputEditText campo) {
         return campo.getText() == null ? "" : campo.getText().toString().trim();
     }
 
+    // Valida que un campo de texto no esté vacío, mostrando error visual si corresponde
     protected boolean validarObligatorio(TextInputLayout contenedor, String valor) {
         if (valor.isEmpty()) {
             contenedor.setError(getString(R.string.error_campo_obligatorio));
@@ -49,6 +53,7 @@ public abstract class BaseActivity extends AppCompatActivity {
         return true;
     }
 
+    // Valida que el texto ingresado corresponda a un formato de correo electrónico válido
     protected boolean validarCorreo(TextInputLayout contenedor, String correo) {
         if (!validarObligatorio(contenedor, correo)) {
             return false;
@@ -60,13 +65,14 @@ public abstract class BaseActivity extends AppCompatActivity {
         return true;
     }
 
-    // La posición 0 de los Spinners es el texto "Selecciona…"
+    // Valida que se haya seleccionado una opción válida en el Spinner (posición > 0)
     protected boolean validarSeleccion(Spinner spinner, TextView tvError) {
         boolean valido = spinner.getSelectedItemPosition() > 0;
         tvError.setVisibility(valido ? View.GONE : View.VISIBLE);
         return valido;
     }
 
+    // Configura un Spinner con un arreglo de recursos de strings y un diseño desplegable estándar
     protected void configurarSpinner(Spinner spinner, @ArrayRes int arregloRes) {
         ArrayAdapter<CharSequence> adaptador = ArrayAdapter.createFromResource(
                 this, arregloRes, android.R.layout.simple_spinner_item);
