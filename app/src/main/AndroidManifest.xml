@@ -32,5 +32,11 @@
             android:exported="false"
             android:label="@string/titulo_inicio" />
 
+        <activity
+            android:name=".controller.DetallePublicacionActivity"
+            android:exported="false"
+            android:label="@string/titulo_detalle"
+            android:parentActivityName=".controller.MainActivity" />
+
     </application>
 </manifest>
