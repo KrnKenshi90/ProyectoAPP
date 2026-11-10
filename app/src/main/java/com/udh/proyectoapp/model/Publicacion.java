@@ -2,7 +2,7 @@ package com.udh.proyectoapp.model;
 
 import java.io.Serializable;
 
-// Clase del dominio que representa un artículo o servicio publicado por un vecino
+// Representa una publicación de artículo o servicio ofrecido por un vecino en la comunidad
 public class Publicacion implements Serializable {
 
     private final String id;
@@ -14,9 +14,10 @@ public class Publicacion implements Serializable {
     private final EstadoPublicacion estado;
     private final String propietario;
     private final double reputacionPropietario;
-    private final int distanciaMetros;   // distancia aproximada
-    private final int duracionMaxDias;   // 0 = no aplica
+    private final int distanciaMetros;
+    private final int duracionMaxDias;
 
+    // Constructor principal para inicializar todos los atributos de la publicacion
     public Publicacion(String id, String titulo, String descripcion, String categoria,
                        Modalidad modalidad, String estadoConservacion, EstadoPublicacion estado,
                        String propietario, double reputacionPropietario,
@@ -46,6 +47,7 @@ public class Publicacion implements Serializable {
     public int getDistanciaMetros() { return distanciaMetros; }
     public int getDuracionMaxDias() { return duracionMaxDias; }
 
+    // Verifica si la publicacion se encuentra disponible para préstamo o donación
     public boolean estaDisponible() {
         return estado == EstadoPublicacion.DISPONIBLE;
     }

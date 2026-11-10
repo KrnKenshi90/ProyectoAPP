@@ -3,10 +3,10 @@ package com.udh.proyectoapp.model;
 import java.util.ArrayList;
 import java.util.List;
 
-// Fuente de Los datos viven en memoria: todavía NO hay conexión a base de datos
+// Fuente de datos simulada en memoria para el funcionamiento offline del Hito 1 y Hito 2
 public final class DatosEjemplo {
 
-    // Categorías (deben coincidir con los arreglos de res/values/arrays.xml)
+    // Categorías oficiales de la comunidad
     public static final String CAT_HERRAMIENTAS = "Herramientas";
     public static final String CAT_HOGAR = "Hogar";
     public static final String CAT_DEPORTES = "Deportes y camping";
@@ -56,12 +56,12 @@ public final class DatosEjemplo {
 
     private DatosEjemplo() { }
 
-    // Devuelve una copia de todas las publicaciones de ejemplo
+    // Retorna una nueva lista con copias de las publicaciones de ejemplo
     public static List<Publicacion> obtenerPublicaciones() {
         return new ArrayList<>(PUBLICACIONES);
     }
 
-    // Filtra por categoría. Si la categoría es null devuelve todas
+    // Filtra las publicaciones por categoría seleccionada o retorna todas si es null
     public static List<Publicacion> filtrarPorCategoria(String categoria) {
         if (categoria == null) {
             return obtenerPublicaciones();
@@ -75,6 +75,7 @@ public final class DatosEjemplo {
         return resultado;
     }
 
+    // Retorna el objeto del usuario actualmente conectado
     public static Usuario obtenerUsuarioActual() {
         return USUARIO_ACTUAL;
     }

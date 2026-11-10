@@ -1,6 +1,6 @@
 package com.udh.proyectoapp.model;
 
-// Clase del dominio que representa a un vecino registrado
+// Representa la información del vecino autenticado en la plataforma
 public class Usuario {
 
     private String nombre;
@@ -11,6 +11,7 @@ public class Usuario {
     private final int totalValoraciones;
     private final boolean verificado;
 
+    // Constructor para inicializar los datos del perfil del vecino
     public Usuario(String nombre, String correo, String barrio, String descripcion,
                    double reputacion, int totalValoraciones, boolean verificado) {
         this.nombre = nombre;
