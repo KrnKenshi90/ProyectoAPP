@@ -88,8 +88,7 @@ public class MainActivity extends BaseActivity {
 
     // Al pulsar un elemento de la lista se abre el detalle enviando sus datos.
     private void abrirDetalle(Publicacion publicacion) {
-        // TEMPORAL (se activa en el commit 5)
-        // startActivity(DetallePublicacionActivity.crearIntent(this, publicacion));
+        startActivity(DetallePublicacionActivity.crearIntent(this, publicacion));
     }
 
     // ---------- Menú de opciones (res/menu/menu_principal.xml) ----------
