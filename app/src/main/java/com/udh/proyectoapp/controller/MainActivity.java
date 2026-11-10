@@ -74,8 +74,7 @@ public class MainActivity extends BaseActivity {
         });
 
         ExtendedFloatingActionButton fabPublicar = findViewById(R.id.fabPublicar);
-        // TEMPORAL (se activa en el commit 7)
-        // fabPublicar.setOnClickListener(v -> startActivity(new Intent(this, PublicarActivity.class)));
+        fabPublicar.setOnClickListener(v -> startActivity(new Intent(this, PublicarActivity.class)));
     }
 
     private void aplicarFiltro(String categoria) {
