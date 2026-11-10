@@ -64,6 +64,11 @@
     <string name="btn_guardar_publicacion">Publicar en el barrio</string>
     <string name="msg_publicacion_creada">¡Publicación \"%1$s\" creada con éxito!</string>
 
+    <!-- Menú de opciones -->
+    <string name="menu_publicar">Nueva publicación</string>
+    <string name="menu_perfil">Mi perfil</string>
+    <string name="menu_cerrar_sesion">Cerrar sesión</string>
+
     <!-- Modalidades y estados -->
     <string name="modalidad_prestamo">Préstamo</string>
     <string name="modalidad_intercambio">Intercambio</string>
