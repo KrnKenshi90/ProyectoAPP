@@ -38,3 +38,16 @@
   * El emulador de Android Studio quedó en estado congelado (`offline`), lanzando errores al intentar instalar y ejecutar la aplicación desde la IDE.
 * **Cómo se resolvió:** 
   * Se reinició el servicio ADB desde la terminal (`adb kill-server` y `adb start-server`) y se ejecutó un reinicio en frío (*Cold Boot*) del dispositivo virtual desde el *Device Manager* de Android Studio para restablecer la comunicación.
+
+---
+
+## Entrada 4: Refactorización, Control de Calidad y Optimización (Hito 2)
+* **Fecha:** 05/11/2026
+* **Qué se avanzó:** 
+  * Refactorización y estandarización de atributos en layouts XML (`activity_registro.xml`, `item_publicacion.xml`, `activity_publicar.xml`).
+  * Optimización de la estructura y modularización de métodos en controladores clave (`RegistroActivity`, `MainActivity`, `BaseActivity`).
+  * Documentación interna de métodos y utilidades mediante comentarios de una sola línea siguiendo las normas del proyecto.
+* **Dificultad aparecida:** 
+  * Advertencias de métodos deprecados en la recepción de objetos serializables en Intents.
+* **Cómo se resolvió:** 
+  * Se aplicó la anotación `@SuppressWarnings("deprecation")` en `DetallePublicacionActivity` para garantizar un control de calidad limpio y sin warnings de compilación.
