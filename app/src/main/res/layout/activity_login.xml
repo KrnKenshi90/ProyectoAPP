@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Pantalla de inicio de sesión optimizada con ConstraintLayout para evitar anidamiento excesivo -->
+<!-- Pantalla de inicio de sesión optimizada con ConstraintLayout plano -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"

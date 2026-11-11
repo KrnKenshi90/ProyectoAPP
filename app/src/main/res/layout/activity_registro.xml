@@ -157,7 +157,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvErrorBarrio" />
 
-            <CheckBox
+        <CheckBox
             android:id="@+id/cbTerminos"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
