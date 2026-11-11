@@ -36,9 +36,13 @@ public class MainActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        Usuario usuario = DatosEjemplo.obtenerUsuarioActual();
+        inicializarDatosUsuario();
+        configurarVistas();
+    }
 
-        // Se recibe el dato enviado con putExtra desde LoginActivity
+    // Configura los datos iniciales del usuario y recupera el correo del Intent
+    private void inicializarDatosUsuario() {
+        Usuario usuario = DatosEjemplo.obtenerUsuarioActual();
         correoUsuario = getIntent().getStringExtra(LoginActivity.EXTRA_CORREO);
         if (correoUsuario == null) {
             correoUsuario = usuario.getCorreo();
@@ -48,11 +52,13 @@ public class MainActivity extends BaseActivity {
         TextView tvBarrio = findViewById(R.id.tvBarrio);
         tvBienvenida.setText(getString(R.string.formato_bienvenida, correoUsuario));
         tvBarrio.setText(getString(R.string.formato_barrio, usuario.getBarrio()));
+    }
 
+    // Configura el RecyclerView, el Spinner de filtros y el botón flotante
+    private void configurarVistas() {
         tvContadorResultados = findViewById(R.id.tvContadorResultados);
         tvSinResultados = findViewById(R.id.tvSinResultados);
 
-        // RecyclerView con datos de ejemplo obtenidos del modelo
         RecyclerView rvPublicaciones = findViewById(R.id.rvPublicaciones);
         rvPublicaciones.setLayoutManager(new LinearLayoutManager(this));
         adaptador = new PublicacionAdapter(DatosEjemplo.obtenerPublicaciones(), this::abrirDetalle);
@@ -77,6 +83,7 @@ public class MainActivity extends BaseActivity {
         fabPublicar.setOnClickListener(v -> startActivity(new Intent(this, PublicarActivity.class)));
     }
 
+    // Filtra las publicaciones según la categoría seleccionada y actualiza contadores y vistas
     private void aplicarFiltro(String categoria) {
         List<Publicacion> resultado = DatosEjemplo.filtrarPorCategoria(categoria);
         adaptador.actualizarLista(resultado);
@@ -85,7 +92,7 @@ public class MainActivity extends BaseActivity {
         tvSinResultados.setVisibility(resultado.isEmpty() ? View.VISIBLE : View.GONE);
     }
 
-    // Al pulsar un elemento de la lista se abre el detalle enviando sus datos.
+    // Al pulsar un elemento de la lista se abre el detalle enviando sus datos
     private void abrirDetalle(Publicacion publicacion) {
         startActivity(DetallePublicacionActivity.crearIntent(this, publicacion));
     }
