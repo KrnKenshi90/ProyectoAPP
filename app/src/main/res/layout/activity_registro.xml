@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Formulario 1: registro de vecino -->
+<!-- Formulario 1: registro de nuevo vecino en la comunidad -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -13,11 +14,15 @@
         <TextView
             android:id="@+id/tvIndicacionRegistro"
             style="@style/ProyectoAPP.Indicacion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:text="@string/indicacion_registro" />
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilNombre"
             style="@style/ProyectoAPP.Campo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/espacio_m"
             android:hint="@string/hint_nombre">
 
@@ -25,60 +30,80 @@
                 android:id="@+id/etNombre"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="textPersonName|textCapWords" />
+                android:inputType="textPersonName|textCapWords"
+                android:maxLines="1" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilCorreo"
             style="@style/ProyectoAPP.Campo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_s"
             android:hint="@string/hint_correo">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etCorreo"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="textEmailAddress" />
+                android:inputType="textEmailAddress"
+                android:maxLines="1" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilContrasena"
             style="@style/ProyectoAPP.Campo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_s"
             android:hint="@string/hint_contrasena_nueva">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etContrasena"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="textPassword" />
+                android:inputType="textPassword"
+                android:maxLines="1" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilConfirmarContrasena"
             style="@style/ProyectoAPP.Campo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_s"
             android:hint="@string/hint_confirmar_contrasena">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etConfirmarContrasena"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="textPassword" />
+                android:inputType="textPassword"
+                android:maxLines="1" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilDireccion"
             style="@style/ProyectoAPP.Campo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_s"
             android:hint="@string/hint_direccion">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etDireccion"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="textPostalAddress" />
+                android:inputType="textPostalAddress"
+                android:maxLines="1" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <TextView
             android:id="@+id/tvEtiquetaBarrio"
             style="@style/ProyectoAPP.Etiqueta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_m"
             android:text="@string/etiqueta_barrio" />
 
         <Spinner
@@ -90,6 +115,8 @@
         <TextView
             android:id="@+id/tvErrorBarrio"
             style="@style/ProyectoAPP.TextoError"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:text="@string/error_seleccionar_barrio" />
 
         <com.google.android.material.switchmaterial.SwitchMaterial
@@ -110,6 +137,10 @@
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnRegistrar"
             style="@style/ProyectoAPP.BotonPrincipal"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/alto_boton"
+            android:layout_marginTop="@dimen/espacio_l"
             android:text="@string/btn_registrar" />
+
     </LinearLayout>
 </ScrollView>
