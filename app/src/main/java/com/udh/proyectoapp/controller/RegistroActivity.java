@@ -12,9 +12,8 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import com.udh.proyectoapp.R;
 
-// Formulario 1: registro de un nuevo vecino (RF1 / CU1)
-// Controles: EditText, Spinner, Switch, CheckBox y Button
-
+// Formulario 1: registro de un nuevo vecino en la comunidad (RF1 / CU1)
+// Controla los inputs, validaciones de campos obligatorios, contraseñas y selección de barrio
 public class RegistroActivity extends BaseActivity {
 
     private static final int LONGITUD_MINIMA_CONTRASENA = 6;
@@ -32,6 +31,11 @@ public class RegistroActivity extends BaseActivity {
         setContentView(R.layout.activity_registro);
         habilitarBotonAtras();
 
+        inicializarVistas();
+    }
+
+    // Vincula las vistas del layout con los objetos de la Activity
+    private void inicializarVistas() {
         tilNombre = findViewById(R.id.tilNombre);
         tilCorreo = findViewById(R.id.tilCorreo);
         tilContrasena = findViewById(R.id.tilContrasena);
@@ -52,6 +56,7 @@ public class RegistroActivity extends BaseActivity {
         btnRegistrar.setOnClickListener(v -> registrar());
     }
 
+    // Ejecuta las validaciones del formulario de registro y procesa el alta simulada
     private void registrar() {
         String nombre = texto(etNombre);
         String correo = texto(etCorreo);
@@ -78,17 +83,15 @@ public class RegistroActivity extends BaseActivity {
         }
 
         String barrio = spBarrio.getSelectedItem().toString();
-        String avisos;
-        if (swNotificaciones.isChecked()) {
-            avisos = getString(R.string.notificaciones_activadas);
-        } else {
-            avisos = getString(R.string.notificaciones_desactivadas);
-        }
+        String avisos = swNotificaciones.isChecked() ?
+                getString(R.string.notificaciones_activadas) :
+                getString(R.string.notificaciones_desactivadas);
 
         mostrarMensaje(getString(R.string.msg_registro_ok, nombre, barrio, avisos));
         finish();
     }
 
+    // Valida las reglas específicas de la contraseña y su confirmación
     private boolean validarContrasena(String contrasena, String confirmar) {
         boolean valido = true;
 
