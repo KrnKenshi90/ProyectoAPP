@@ -1,63 +1,88 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Pantalla de inicio: inicio de sesión -->
+<!-- Pantalla de inicio de sesión optimizada con ConstraintLayout para evitar anidamiento excesivo -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true">
 
-    <LinearLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center"
-        android:orientation="vertical"
         android:padding="@dimen/espacio_xl">
 
         <TextView
             android:id="@+id/tvNombreApp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/espacio_m"
+            android:layout_marginTop="48dp"
             android:text="@string/app_name"
             android:textColor="@color/verde_oscuro"
             android:textSize="32sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilCorreoLogin"
             style="@style/ProyectoAPP.Campo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/espacio_l"
-            android:hint="@string/hint_correo">
+            android:hint="@string/hint_correo"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvNombreApp">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etCorreoLogin"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="textEmailAddress" />
+                android:inputType="textEmailAddress"
+                android:maxLines="1" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilContrasenaLogin"
             style="@style/ProyectoAPP.Campo"
-            android:hint="@string/hint_contrasena">
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_s"
+            android:hint="@string/hint_contrasena"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tilCorreoLogin">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etContrasenaLogin"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="textPassword" />
+                android:inputType="textPassword"
+                android:maxLines="1" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnIngresar"
             style="@style/ProyectoAPP.BotonPrincipal"
-            android:text="@string/btn_ingresar" />
+            android:layout_width="0dp"
+            android:layout_height="@dimen/alto_boton"
+            android:layout_marginTop="@dimen/espacio_l"
+            android:text="@string/btn_ingresar"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tilContrasenaLogin" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnIrRegistro"
             style="@style/Widget.MaterialComponents.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/espacio_s"
-            android:text="@string/btn_ir_registro" />
-    </LinearLayout>
+            android:layout_marginTop="@dimen/espacio_m"
+            android:text="@string/btn_ir_registro"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btnIngresar" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView>

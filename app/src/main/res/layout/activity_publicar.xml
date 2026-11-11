@@ -1,31 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Formulario de nueva publicación optimizado con ConstraintLayout plano -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/fondo"
     android:fillViewport="true">
 
-    <LinearLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
         android:padding="@dimen/espacio_m">
 
         <TextView
-            android:layout_width="match_parent"
+            android:id="@+id/tvIndicacionPub"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:text="@string/indicacion_publicar"
             android:textColor="@color/texto_secundario"
-            android:textSize="@dimen/texto_normal" />
+            android:textSize="@dimen/texto_normal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
-        <!-- Control 1: EditText (Título) -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilTituloPub"
             style="@style/ProyectoAPP.Campo"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/espacio_m"
-            android:hint="@string/hint_titulo_pub">
+            android:hint="@string/hint_titulo_pub"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvIndicacionPub">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etTituloPub"
@@ -35,47 +42,62 @@
                 android:maxLines="1" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Control 2: Spinner (Categoría) -->
         <TextView
-            android:layout_width="match_parent"
+            android:id="@+id/lblCategoriaPub"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/espacio_m"
             android:text="@string/etiqueta_categoria"
             android:textColor="@color/texto_principal"
             android:textSize="@dimen/texto_subtitulo"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tilTituloPub" />
 
         <Spinner
             android:id="@+id/spCategoriaPub"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="48dp"
-            android:layout_marginTop="@dimen/espacio_xs" />
+            android:layout_marginTop="@dimen/espacio_xs"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/lblCategoriaPub" />
 
         <TextView
             android:id="@+id/tvErrorCategoriaPub"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:text="@string/error_campo_obligatorio"
             android:textColor="@color/error"
             android:textSize="@dimen/texto_pequeno"
-            android:visibility="gone" />
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/spCategoriaPub" />
 
-        <!-- Control 3: RadioGroup / RadioButton (Modalidad) -->
         <TextView
-            android:layout_width="match_parent"
+            android:id="@+id/lblModalidadPub"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/espacio_m"
             android:text="@string/etiqueta_modalidad"
             android:textColor="@color/texto_principal"
             android:textSize="@dimen/texto_subtitulo"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvErrorCategoriaPub" />
 
         <RadioGroup
             android:id="@+id/rgModalidadPub"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/espacio_xs"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/lblModalidadPub">
 
             <RadioButton
                 android:id="@+id/rbPrestamoPub"
@@ -100,14 +122,16 @@
                 android:text="@string/radio_donacion" />
         </RadioGroup>
 
-        <!-- Control 1 (adicional): EditText (Descripción) -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilDescripcionPub"
             style="@style/ProyectoAPP.Campo"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/espacio_m"
-            android:hint="@string/hint_descripcion_pub">
+            android:hint="@string/hint_descripcion_pub"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/rgModalidadPub">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etDescripcionPub"
@@ -117,14 +141,16 @@
                 android:minLines="3" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Control 1 (adicional): EditText (Estado de conservación) -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilConservacionPub"
             style="@style/ProyectoAPP.Campo"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/espacio_s"
-            android:hint="@string/hint_conservacion">
+            android:hint="@string/hint_conservacion"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tilDescripcionPub">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etConservacionPub"
@@ -134,14 +160,16 @@
                 android:maxLines="1" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Control 4: Button (Guardar / Publicar) -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnGuardarPub"
             style="@style/ProyectoAPP.BotonPrincipal"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="@dimen/alto_boton"
             android:layout_marginTop="@dimen/espacio_l"
-            android:text="@string/btn_guardar_publicacion" />
+            android:text="@string/btn_guardar_publicacion"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tilConservacionPub" />
 
-    </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView>

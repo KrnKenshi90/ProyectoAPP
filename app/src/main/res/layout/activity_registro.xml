@@ -1,30 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Formulario 1: registro de nuevo vecino en la comunidad -->
+<!-- Formulario 1 optimizado con ConstraintLayout plano -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true">
 
-    <LinearLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
         android:padding="@dimen/espacio_m">
 
         <TextView
             android:id="@+id/tvIndicacionRegistro"
             style="@style/ProyectoAPP.Indicacion"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="@string/indicacion_registro" />
+            android:text="@string/indicacion_registro"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilNombre"
             style="@style/ProyectoAPP.Campo"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/espacio_m"
-            android:hint="@string/hint_nombre">
+            android:hint="@string/hint_nombre"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvIndicacionRegistro">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etNombre"
@@ -37,10 +43,13 @@
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilCorreo"
             style="@style/ProyectoAPP.Campo"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/espacio_s"
-            android:hint="@string/hint_correo">
+            android:hint="@string/hint_correo"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tilNombre">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etCorreo"
@@ -53,10 +62,13 @@
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilContrasena"
             style="@style/ProyectoAPP.Campo"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/espacio_s"
-            android:hint="@string/hint_contrasena_nueva">
+            android:hint="@string/hint_contrasena_nueva"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tilCorreo">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etContrasena"
@@ -69,10 +81,13 @@
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilConfirmarContrasena"
             style="@style/ProyectoAPP.Campo"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/espacio_s"
-            android:hint="@string/hint_confirmar_contrasena">
+            android:hint="@string/hint_confirmar_contrasena"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tilContrasena">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etConfirmarContrasena"
@@ -85,10 +100,13 @@
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilDireccion"
             style="@style/ProyectoAPP.Campo"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/espacio_s"
-            android:hint="@string/hint_direccion">
+            android:hint="@string/hint_direccion"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tilConfirmarContrasena">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etDireccion"
@@ -101,46 +119,64 @@
         <TextView
             android:id="@+id/tvEtiquetaBarrio"
             style="@style/ProyectoAPP.Etiqueta"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/espacio_m"
-            android:text="@string/etiqueta_barrio" />
+            android:text="@string/etiqueta_barrio"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tilDireccion" />
 
         <Spinner
             android:id="@+id/spBarrio"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="48dp"
-            android:layout_marginTop="@dimen/espacio_xs" />
+            android:layout_marginTop="@dimen/espacio_xs"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvEtiquetaBarrio" />
 
         <TextView
             android:id="@+id/tvErrorBarrio"
             style="@style/ProyectoAPP.TextoError"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="@string/error_seleccionar_barrio" />
+            android:text="@string/error_seleccionar_barrio"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/spBarrio" />
 
         <com.google.android.material.switchmaterial.SwitchMaterial
             android:id="@+id/swNotificaciones"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/espacio_m"
             android:checked="true"
-            android:text="@string/switch_notificaciones" />
+            android:text="@string/switch_notificaciones"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvErrorBarrio" />
 
-        <CheckBox
+            <CheckBox
             android:id="@+id/cbTerminos"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/espacio_s"
-            android:text="@string/check_terminos" />
+            android:text="@string/check_terminos"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/swNotificaciones" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnRegistrar"
             style="@style/ProyectoAPP.BotonPrincipal"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="@dimen/alto_boton"
             android:layout_marginTop="@dimen/espacio_l"
-            android:text="@string/btn_registrar" />
+            android:text="@string/btn_registrar"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/cbTerminos" />
 
-    </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView>

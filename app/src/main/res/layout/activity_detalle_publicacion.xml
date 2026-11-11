@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Pantalla de detalle optimizada con ConstraintLayout plano para un árbol de componentes profesional -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -6,158 +7,186 @@
     android:background="@color/fondo"
     android:fillViewport="true">
 
-    <LinearLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
         android:padding="@dimen/espacio_m">
 
         <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
+            android:id="@+id/cardDetalle"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             app:cardBackgroundColor="@color/fondo_tarjeta"
             app:cardCornerRadius="@dimen/radio_tarjeta"
-            app:cardElevation="2dp">
+            app:cardElevation="2dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
 
-            <LinearLayout
+            <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
                 android:padding="@dimen/espacio_m">
 
-                <LinearLayout
-                    android:layout_width="match_parent"
+                <TextView
+                    android:id="@+id/tvInicialDetalle"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:background="@drawable/bg_avatar"
+                    android:gravity="center"
+                    android:textColor="@color/blanco"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/tvTituloDetalle"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                    android:layout_marginStart="@dimen/espacio_m"
+                    android:textColor="@color/texto_principal"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/tvInicialDetalle"
+                    app:layout_constraintTop_toTopOf="@id/tvInicialDetalle" />
 
-                    <TextView
-                        android:id="@+id/tvInicialDetalle"
-                        android:layout_width="56dp"
-                        android:layout_height="56dp"
-                        android:background="@drawable/bg_avatar"
-                        android:gravity="center"
-                        android:textColor="@color/blanco"
-                        android:textSize="24sp"
-                        android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/tvCategoriaDistanciaDetalle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/espacio_m"
+                    android:layout_marginTop="2dp"
+                    android:textColor="@color/texto_secundario"
+                    android:textSize="@dimen/texto_normal"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/tvInicialDetalle"
+                    app:layout_constraintTop_toBottomOf="@id/tvTituloDetalle" />
 
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/espacio_m"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/tvTituloDetalle"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:textColor="@color/texto_principal"
-                            android:textSize="20sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvCategoriaDistanciaDetalle"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:textColor="@color/texto_secundario"
-                            android:textSize="@dimen/texto_normal" />
-                    </LinearLayout>
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
+                <TextView
+                    android:id="@+id/tvModalidadDetalle"
+                    style="@style/ProyectoAPP.Chip"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/espacio_m"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvInicialDetalle" />
 
-                    <TextView
-                        android:id="@+id/tvModalidadDetalle"
-                        style="@style/ProyectoAPP.Chip" />
-
-                    <TextView
-                        android:id="@+id/tvEstadoDetalle"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/espacio_s"
-                        android:textSize="@dimen/texto_normal"
-                        android:textStyle="bold" />
-                </LinearLayout>
+                <TextView
+                    android:id="@+id/tvEstadoDetalle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/espacio_s"
+                    android:textSize="@dimen/texto_normal"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="@id/tvModalidadDetalle"
+                    app:layout_constraintStart_toEndOf="@id/tvModalidadDetalle"
+                    app:layout_constraintTop_toTopOf="@id/tvModalidadDetalle" />
 
                 <View
-                    android:layout_width="match_parent"
+                    android:id="@+id/divider1"
+                    android:layout_width="0dp"
                     android:layout_height="1dp"
                     android:layout_marginTop="@dimen/espacio_m"
-                    android:layout_marginBottom="@dimen/espacio_m"
-                    android:background="#E0E0E0" />
+                    android:background="#E0E0E0"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvModalidadDetalle" />
 
                 <TextView
                     android:id="@+id/tvPropietarioDetalle"
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/espacio_m"
                     android:textColor="@color/texto_principal"
                     android:textSize="@dimen/texto_subtitulo"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/divider1" />
 
                 <TextView
                     android:id="@+id/tvReputacionDetalle"
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/espacio_xs"
                     android:textColor="@color/ambar_oscuro"
                     android:textSize="@dimen/texto_normal"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvPropietarioDetalle" />
 
                 <View
-                    android:layout_width="match_parent"
+                    android:id="@+id/divider2"
+                    android:layout_width="0dp"
                     android:layout_height="1dp"
                     android:layout_marginTop="@dimen/espacio_m"
-                    android:layout_marginBottom="@dimen/espacio_m"
-                    android:background="#E0E0E0" />
+                    android:background="#E0E0E0"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvReputacionDetalle" />
 
                 <TextView
-                    android:layout_width="match_parent"
+                    android:id="@+id/lblDesc"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/espacio_m"
                     android:text="@string/etiqueta_descripcion"
                     android:textColor="@color/texto_principal"
                     android:textSize="@dimen/texto_subtitulo"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/divider2" />
 
                 <TextView
                     android:id="@+id/tvDescripcionDetalle"
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/espacio_s"
                     android:textColor="@color/texto_secundario"
-                    android:textSize="@dimen/texto_normal" />
+                    android:textSize="@dimen/texto_normal"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/lblDesc" />
 
                 <TextView
                     android:id="@+id/tvConservacionDetalle"
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/espacio_m"
                     android:textColor="@color/texto_secundario"
-                    android:textSize="@dimen/texto_normal" />
+                    android:textSize="@dimen/texto_normal"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvDescripcionDetalle" />
 
                 <TextView
                     android:id="@+id/tvDuracionDetalle"
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/espacio_s"
                     android:textColor="@color/texto_secundario"
-                    android:textSize="@dimen/texto_normal" />
+                    android:textSize="@dimen/texto_normal"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvConservacionDetalle" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnSolicitarDetalle"
                     style="@style/ProyectoAPP.BotonPrincipal"
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="@dimen/alto_boton"
                     android:layout_marginTop="@dimen/espacio_l"
-                    android:text="@string/btn_solicitar" />
+                    android:text="@string/btn_solicitar"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvDuracionDetalle" />
 
-            </LinearLayout>
+            </androidx.constraintlayout.widget.ConstraintLayout>
         </com.google.android.material.card.MaterialCardView>
 
-    </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView>

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Pantalla de perfil optimizada con ConstraintLayout para evitar anidamiento excesivo -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -6,24 +7,24 @@
     android:background="@color/fondo"
     android:fillViewport="true">
 
-    <LinearLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
         android:padding="@dimen/espacio_m">
 
         <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             app:cardBackgroundColor="@color/fondo_tarjeta"
             app:cardCornerRadius="@dimen/radio_tarjeta"
-            app:cardElevation="2dp">
+            app:cardElevation="2dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
 
-            <LinearLayout
+            <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
                 android:padding="@dimen/espacio_m">
 
                 <TextView
@@ -34,7 +35,10 @@
                     android:gravity="center"
                     android:textColor="@color/blanco"
                     android:textSize="32sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
                     android:id="@+id/tvNombrePerfil"
@@ -43,14 +47,20 @@
                     android:layout_marginTop="@dimen/espacio_s"
                     android:textColor="@color/texto_principal"
                     android:textSize="20sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvInicialPerfil" />
 
                 <TextView
                     android:id="@+id/tvCorreoPerfil"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="@color/texto_secundario"
-                    android:textSize="@dimen/texto_normal" />
+                    android:textSize="@dimen/texto_normal"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvNombrePerfil" />
 
                 <TextView
                     android:id="@+id/tvBarrioPerfil"
@@ -59,7 +69,10 @@
                     android:layout_marginTop="@dimen/espacio_xs"
                     android:textColor="@color/verde_primario"
                     android:textSize="@dimen/texto_normal"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvCorreoPerfil" />
 
                 <TextView
                     android:id="@+id/tvReputacionPerfil"
@@ -68,33 +81,47 @@
                     android:layout_marginTop="@dimen/espacio_xs"
                     android:textColor="@color/ambar_oscuro"
                     android:textSize="@dimen/texto_subtitulo"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvBarrioPerfil" />
 
                 <View
-                    android:layout_width="match_parent"
+                    android:id="@+id/dividerPerfil"
+                    android:layout_width="0dp"
                     android:layout_height="1dp"
                     android:layout_marginTop="@dimen/espacio_m"
-                    android:layout_marginBottom="@dimen/espacio_m"
-                    android:background="#E0E0E0" />
+                    android:background="#E0E0E0"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvReputacionPerfil" />
 
                 <TextView
-                    android:layout_width="match_parent"
+                    android:id="@+id/lblBiografia"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/espacio_m"
                     android:text="@string/etiqueta_biografia"
                     android:textColor="@color/texto_principal"
                     android:textSize="@dimen/texto_subtitulo"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/dividerPerfil" />
 
                 <TextView
                     android:id="@+id/tvBiografiaPerfil"
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/espacio_s"
                     android:textColor="@color/texto_secundario"
-                    android:textSize="@dimen/texto_normal" />
+                    android:textSize="@dimen/texto_normal"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/lblBiografia" />
 
-            </LinearLayout>
+            </androidx.constraintlayout.widget.ConstraintLayout>
         </com.google.android.material.card.MaterialCardView>
 
-    </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView>
