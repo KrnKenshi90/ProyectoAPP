@@ -40,11 +40,11 @@ public class MainActivity extends BaseActivity {
         configurarVistas();
     }
 
-    // Configura los datos iniciales del usuario y recupera el correo del Intent
+    // Configura los datos iniciales del usuario y recupera el correo del Intent con validacion segura
     private void inicializarDatosUsuario() {
         Usuario usuario = DatosEjemplo.obtenerUsuarioActual();
-        correoUsuario = getIntent().getStringExtra(LoginActivity.EXTRA_CORREO);
-        if (correoUsuario == null) {
+        correoUsuario = getIntent() != null ? getIntent().getStringExtra(LoginActivity.EXTRA_CORREO) : null;
+        if (correoUsuario == null || correoUsuario.trim().isEmpty()) {
             correoUsuario = usuario.getCorreo();
         }
 
