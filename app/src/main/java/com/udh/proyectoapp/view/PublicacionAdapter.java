@@ -17,12 +17,11 @@ import com.udh.proyectoapp.model.Publicacion;
 import java.util.ArrayList;
 import java.util.List;
 
-// Adapter propio del RecyclerView de publicaciones.
-// No contiene datos de ejemplo: los recibe desde el controlador.
+// Adaptador personalizado para gestionar y mostrar la lista de publicaciones en el RecyclerView
 public class PublicacionAdapter
         extends RecyclerView.Adapter<PublicacionAdapter.PublicacionViewHolder> {
 
-    // Interfaz para avisar al controlador (Activity) cuando se pulsa una fila.
+    // Interfaz de callback para notificar al controlador cuando el usuario pulsa una fila
     public interface OnPublicacionClickListener {
         void onPublicacionClick(Publicacion publicacion);
     }
@@ -30,12 +29,14 @@ public class PublicacionAdapter
     private final List<Publicacion> listaPublicaciones;
     private final OnPublicacionClickListener listener;
 
+    // Constructor que recibe la lista inicial de publicaciones y el listener de clics
     public PublicacionAdapter(List<Publicacion> listaPublicaciones,
                               OnPublicacionClickListener listener) {
         this.listaPublicaciones = new ArrayList<>(listaPublicaciones);
         this.listener = listener;
     }
 
+    // Actualiza los elementos del adaptador y refresca la vista del RecyclerView
     @SuppressLint("NotifyDataSetChanged")
     public void actualizarLista(List<Publicacion> nuevaLista) {
         listaPublicaciones.clear();
@@ -63,7 +64,7 @@ public class PublicacionAdapter
         return listaPublicaciones.size();
     }
 
-    // ViewHolder propio: guarda las referencias a las vistas de una fila.
+    // ViewHolder encargado de almacenar y reciclar las referencias de las vistas de cada fila
     public static class PublicacionViewHolder extends RecyclerView.ViewHolder {
 
         private final TextView tvInicial;
@@ -85,6 +86,7 @@ public class PublicacionAdapter
             tvReputacion = itemView.findViewById(R.id.tvReputacion);
         }
 
+        // Asocia los datos de la publicacion con los componentes visuales de la fila
         void enlazar(Publicacion p) {
             Context ctx = itemView.getContext();
             tvInicial.setText(EtiquetasUi.inicial(p.getTitulo()));
