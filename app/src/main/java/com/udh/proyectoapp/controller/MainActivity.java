@@ -59,11 +59,23 @@ public class MainActivity extends BaseActivity {
         tvContadorResultados = findViewById(R.id.tvContadorResultados);
         tvSinResultados = findViewById(R.id.tvSinResultados);
 
+        configurarRecyclerView();
+        configurarFiltros();
+
+        ExtendedFloatingActionButton fabPublicar = findViewById(R.id.fabPublicar);
+        fabPublicar.setOnClickListener(v -> startActivity(new Intent(this, PublicarActivity.class)));
+    }
+
+    // Configura el administrador de diseño y el adaptador del RecyclerView
+    private void configurarRecyclerView() {
         RecyclerView rvPublicaciones = findViewById(R.id.rvPublicaciones);
         rvPublicaciones.setLayoutManager(new LinearLayoutManager(this));
         adaptador = new PublicacionAdapter(DatosEjemplo.obtenerPublicaciones(), this::abrirDetalle);
         rvPublicaciones.setAdapter(adaptador);
+    }
 
+    // Configura el Spinner para filtrar publicaciones por categoría
+    private void configurarFiltros() {
         Spinner spFiltroCategoria = findViewById(R.id.spFiltroCategoria);
         configurarSpinner(spFiltroCategoria, R.array.filtro_categorias);
         spFiltroCategoria.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
@@ -78,9 +90,6 @@ public class MainActivity extends BaseActivity {
                 aplicarFiltro(null);
             }
         });
-
-        ExtendedFloatingActionButton fabPublicar = findViewById(R.id.fabPublicar);
-        fabPublicar.setOnClickListener(v -> startActivity(new Intent(this, PublicarActivity.class)));
     }
 
     // Filtra las publicaciones según la categoría seleccionada y actualiza contadores y vistas
