@@ -15,11 +15,13 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 import com.udh.proyectoapp.R;
+import com.udh.proyectoapp.model.BDProyecto;
 import com.udh.proyectoapp.model.DatosEjemplo;
 import com.udh.proyectoapp.model.Publicacion;
 import com.udh.proyectoapp.model.Usuario;
 import com.udh.proyectoapp.view.PublicacionAdapter;
 
+import java.util.ArrayList;
 import java.util.List;
 
 // Pantalla principal: lista de publicaciones del barrio en un RecyclerView (CU6),
@@ -66,11 +68,21 @@ public class MainActivity extends BaseActivity {
         fabPublicar.setOnClickListener(v -> startActivity(new Intent(this, PublicarActivity.class)));
     }
 
-    // Configura el administrador de diseño y el adaptador del RecyclerView
+    // Configura el administrador de diseño y el adaptador del RecyclerView cargando desde SQLite (BDProyecto)
     private void configurarRecyclerView() {
         RecyclerView rvPublicaciones = findViewById(R.id.rvPublicaciones);
         rvPublicaciones.setLayoutManager(new LinearLayoutManager(this));
-        adaptador = new PublicacionAdapter(DatosEjemplo.obtenerPublicaciones(), this::abrirDetalle);
+
+        BDProyecto db = new BDProyecto(this);
+        List<Publicacion> lista = db.obtenerTodas();
+        if (lista.isEmpty()) {
+            for (Publicacion p : DatosEjemplo.obtenerPublicaciones()) {
+                db.insertarPublicacion(p);
+            }
+            lista = db.obtenerTodas();
+        }
+
+        adaptador = new PublicacionAdapter(lista, this::abrirDetalle);
         rvPublicaciones.setAdapter(adaptador);
     }
 
@@ -92,9 +104,21 @@ public class MainActivity extends BaseActivity {
         });
     }
 
-    // Filtra las publicaciones según la categoría seleccionada y actualiza contadores y vistas
+    // Filtra las publicaciones desde SQLite según la categoría seleccionada y actualiza vistas
     private void aplicarFiltro(String categoria) {
-        List<Publicacion> resultado = DatosEjemplo.filtrarPorCategoria(categoria);
+        BDProyecto db = new BDProyecto(this);
+        List<Publicacion> todas = db.obtenerTodas();
+        List<Publicacion> resultado = new ArrayList<>();
+        if (categoria == null) {
+            resultado = todas;
+        } else {
+            for (Publicacion p : todas) {
+                if (p.getCategoria().equalsIgnoreCase(categoria)) {
+                    resultado.add(p);
+                }
+            }
+        }
+
         adaptador.actualizarLista(resultado);
         tvContadorResultados.setText(getResources().getQuantityString(
                 R.plurals.resultados_encontrados, resultado.size(), resultado.size()));
