@@ -25,7 +25,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 // Pantalla principal: lista de publicaciones del barrio en un RecyclerView (CU6),
-// filtro por categoría (CU7) y menú de opciones para navegar.
+// filtro por categoría y menú de opciones para navegar.
 public class MainActivity extends BaseActivity {
 
     private PublicacionAdapter adaptador;

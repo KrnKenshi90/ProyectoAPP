@@ -1,6 +1,7 @@
 package com.udh.proyectoapp.controller;
 
 import android.os.Bundle;
+import android.widget.RadioGroup;
 import android.widget.Spinner;
 import android.widget.TextView;
 
@@ -8,15 +9,20 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import com.udh.proyectoapp.R;
+import com.udh.proyectoapp.model.BDProyecto;
+import com.udh.proyectoapp.model.EstadoPublicacion;
+import com.udh.proyectoapp.model.Modalidad;
+import com.udh.proyectoapp.model.Publicacion;
 
-// Formulario 2: publicar un nuevo artículo o servicio (RF2 / CU2)
-// Controles: EditText (varios), Spinner, RadioGroup/RadioButton y Button
+// Formulario: publicar un nuevo artículo o servicio
+// Guarda los datos de forma permanente en la BD
 public class PublicarActivity extends BaseActivity {
 
     private TextInputLayout tilTituloPub, tilDescripcionPub, tilConservacionPub;
     private TextInputEditText etTituloPub, etDescripcionPub, etConservacionPub;
     private Spinner spCategoriaPub;
     private TextView tvErrorCategoriaPub;
+    private RadioGroup rgModalidadPub;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,6 +38,7 @@ public class PublicarActivity extends BaseActivity {
         etConservacionPub = findViewById(R.id.etConservacionPub);
         spCategoriaPub = findViewById(R.id.spCategoriaPub);
         tvErrorCategoriaPub = findViewById(R.id.tvErrorCategoriaPub);
+        rgModalidadPub = findViewById(R.id.rgModalidadPub);
         MaterialButton btnGuardarPub = findViewById(R.id.btnGuardarPub);
 
         configurarSpinner(spCategoriaPub, R.array.filtro_categorias);
@@ -53,7 +60,39 @@ public class PublicarActivity extends BaseActivity {
             return;
         }
 
-        mostrarMensaje(getString(R.string.msg_publicacion_creada, titulo));
-        finish();
+        String categoria = spCategoriaPub.getSelectedItem().toString();
+        Modalidad modalidad = Modalidad.PRESTAMO;
+        int selectedId = rgModalidadPub.getCheckedRadioButtonId();
+        if (selectedId == R.id.rbIntercambioPub) {
+            modalidad = Modalidad.INTERCAMBIO;
+        } else if (selectedId == R.id.rbDonacionPub) {
+            modalidad = Modalidad.DONACION;
+        }
+
+        String id = "P" + System.currentTimeMillis();
+        Publicacion nuevaPublicacion = new Publicacion(
+                id,
+                titulo,
+                descripcion,
+                categoria,
+                modalidad,
+                conservacion,
+                EstadoPublicacion.DISPONIBLE,
+                "Vecino Demo",
+                4.8,
+                150,
+                3
+        );
+
+        // Guardado permanente en la base de datos SQLite (Hito 3)
+        BDProyecto db = new BDProyecto(this);
+        boolean guardado = db.insertarPublicacion(nuevaPublicacion);
+
+        if (guardado) {
+            mostrarMensaje(getString(R.string.msg_publicacion_creada, titulo));
+            finish();
+        } else {
+            mostrarMensaje("Error al guardar la publicación en la base de datos.");
+        }
     }
 }
