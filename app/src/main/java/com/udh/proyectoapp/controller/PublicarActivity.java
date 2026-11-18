@@ -15,7 +15,7 @@ import com.udh.proyectoapp.model.Modalidad;
 import com.udh.proyectoapp.model.Publicacion;
 
 // Formulario: publicar un nuevo artículo o servicio
-// Guarda los datos de forma permanente en la BD
+// Aplica validaciones de reglas de negocio centralizadas en el modelo y persistencia en SQLite
 public class PublicarActivity extends BaseActivity {
 
     private TextInputLayout tilTituloPub, tilDescripcionPub, tilConservacionPub;
@@ -83,6 +83,12 @@ public class PublicarActivity extends BaseActivity {
                 150,
                 3
         );
+
+        // Validación centralizada de reglas de negocio en el modelo antes de persistir
+        if (!nuevaPublicacion.esValida() || !nuevaPublicacion.cumpleReglaModalidad()) {
+            mostrarMensaje("La publicación infringe las reglas de negocio de la comunidad.");
+            return;
+        }
 
         // Guardado permanente en la base de datos SQLite (Hito 3)
         BDProyecto db = new BDProyecto(this);

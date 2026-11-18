@@ -41,13 +41,48 @@
 
 ---
 
-## Entrada 4: Refactorización, Control de Calidad y Optimización (Hito 2)
-* **Fecha:** 05/11/2026
+## Entrada 4: Creación de Pantalla de Detalle y Menú de Opciones
+* **Fecha:** 10/11/2026
 * **Qué se avanzó:** 
-  * Refactorización y estandarización de atributos en layouts XML (`activity_registro.xml`, `item_publicacion.xml`, `activity_publicar.xml`).
-  * Optimización de la estructura y modularización de métodos en controladores clave (`RegistroActivity`, `MainActivity`, `BaseActivity`).
-  * Documentación interna de métodos y utilidades mediante comentarios de una sola línea siguiendo las normas del proyecto.
+  * Creación de `DetallePublicacionActivity` y serialización del modelo `Publicacion`.
+  * Configuración del menú de opciones superior (`menu_principal.xml`) y la pantalla de perfil (`PerfilActivity`).
 * **Dificultad aparecida:** 
-  * Advertencias de métodos deprecados en la recepción de objetos serializables en Intents.
+  * Advertencias de deprecación al recuperar objetos serializables mediante Intents.
 * **Cómo se resolvió:** 
-  * Se aplicó la anotación `@SuppressWarnings("deprecation")` en `DetallePublicacionActivity` para garantizar un control de calidad limpio y sin warnings de compilación.
+  * Se aplicó la anotación `@SuppressWarnings("deprecation")` para mantener un código limpio y sin warnings de compilación.
+
+---
+
+## Entrada 5: Implementación del Gestor SQLite (BDProyecto)
+* **Fecha:** 14/11/2026
+* **Qué se avanzó:** 
+  * Creación de la clase `BDProyecto` extendiendo `SQLiteOpenHelper` para la persistencia local.
+  * Definición de la estructura de la tabla de publicaciones y sentencias SQL para el almacenamiento offline.
+* **Dificultad aparecida:** 
+  * Manejo de tipos de datos en los cursores de SQLite.
+* **Cómo se resolvió:** 
+  * Se utilizó `getColumnIndexOrThrow` para prevenir excepciones por columnas no encontradas al leer de la base de datos.
+
+---
+
+## Entrada 6: Integración del CRUD y Reglas de Negocio en el Modelo
+* **Fecha:** 16/11/2026
+* **Qué se avanzó:** 
+  * Conexión de `BDProyecto` en `MainActivity` para consulta en tiempo real y en `PublicarActivity` para inserción permanente.
+  * Centralización de reglas de negocio (`esValida()` y `cumpleReglaModalidad()`) dentro del modelo `Publicacion`.
+* **Dificultad aparecida:** 
+  * Sincronización de datos iniciales en el primer arranque de la aplicación.
+* **Cómo se resolvió:** 
+  * Se añadió un método de verificación en `MainActivity` que inserta los datos de ejemplo si la base de datos se encuentra vacía.
+
+---
+
+## Entrada 7: Optimización y Migración de Layouts a ConstraintLayout Plano
+* **Fecha:** 18/11/2026
+* **Qué se avanzó:** 
+  * Migración de todos los archivos XML de diseño (`activity_main.xml`, `activity_login.xml`, `activity_registro.xml`, `activity_perfil.xml`, `activity_publicar.xml`, `activity_detalle_publicacion.xml`, `item_publicacion.xml`) hacia estructuras planas con `ConstraintLayout`.
+  * Configuración de opciones de teclado (`imeOptions`) en formularios para mejorar la usabilidad.
+* **Dificultad aparecida:** 
+  * Anidamiento excesivo de LinearLayouts que afectaba el árbol de componentes.
+* **Cómo se resolvió:** 
+  * Se estructuraron restricciones relativas (*constraints*) limpias en cada vista, eliminando sobrecostos de renderizado y asegurando estándares profesionales.

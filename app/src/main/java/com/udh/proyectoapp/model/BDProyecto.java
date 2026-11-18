@@ -9,7 +9,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 import java.util.ArrayList;
 import java.util.List;
 
-// Gestor de la base de datos SQLite para persistencia local de publicaciones (Hito 3)
+// Gestor de la base de datos SQLite con operaciones CRUD completas para persistencia local (Hito 3)
 public class BDProyecto extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "vecishare.db";
@@ -55,7 +55,7 @@ public class BDProyecto extends SQLiteOpenHelper {
         onCreate(db);
     }
 
-    // CREATE: Inserta una nueva publicación en la base de datos
+    // CREATE (C): Inserta una nueva publicación en la base de datos
     public boolean insertarPublicacion(Publicacion p) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues values = new ContentValues();
@@ -75,7 +75,7 @@ public class BDProyecto extends SQLiteOpenHelper {
         return result != -1;
     }
 
-    // READ: Obtiene todas las publicaciones almacenadas en SQLite
+    // READ (R): Obtiene todas las publicaciones almacenadas en SQLite
     public List<Publicacion> obtenerTodas() {
         List<Publicacion> lista = new ArrayList<>();
         SQLiteDatabase db = this.getReadableDatabase();
@@ -103,7 +103,26 @@ public class BDProyecto extends SQLiteOpenHelper {
         return lista;
     }
 
-    // DELETE: Elimina una publicación por su ID
+    // UPDATE (U): Actualiza una publicación existente en la base de datos
+    public boolean actualizarPublicacion(Publicacion p) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put(COLUMN_TITULO, p.getTitulo());
+        values.put(COLUMN_DESCRIPCION, p.getDescripcion());
+        values.put(COLUMN_CATEGORIA, p.getCategoria());
+        values.put(COLUMN_MODALIDAD, p.getModalidad().name());
+        values.put(COLUMN_ESTADO_CONSERVACION, p.getEstadoConservacion());
+        values.put(COLUMN_ESTADO, p.getEstado().name());
+        values.put(COLUMN_PROPIETARIO, p.getPropietario());
+        values.put(COLUMN_REPUTACION, p.getReputacionPropietario());
+        values.put(COLUMN_DISTANCIA, p.getDistanciaMetros());
+        values.put(COLUMN_DURACION, p.getDuracionMaxDias());
+
+        int rows = db.update(TABLE_PUBLICACIONES, values, COLUMN_ID + " = ?", new String[]{p.getId()});
+        return rows > 0;
+    }
+
+    // DELETE (D): Elimina una publicación por su ID
     public boolean eliminarPublicacion(String id) {
         SQLiteDatabase db = this.getWritableDatabase();
         int rows = db.delete(TABLE_PUBLICACIONES, COLUMN_ID + " = ?", new String[]{id});

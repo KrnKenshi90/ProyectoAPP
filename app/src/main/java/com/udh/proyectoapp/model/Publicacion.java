@@ -47,8 +47,23 @@ public class Publicacion implements Serializable {
     public int getDistanciaMetros() { return distanciaMetros; }
     public int getDuracionMaxDias() { return duracionMaxDias; }
 
-    // Verifica si la publicacion se encuentra disponible para préstamo o donación
+    // Regla de negocio en el modelo: verifica si la publicación se encuentra disponible
     public boolean estaDisponible() {
         return estado == EstadoPublicacion.DISPONIBLE;
+    }
+
+    // Regla de negocio en el modelo: valida que los datos esenciales cumplan los criterios de la comunidad
+    public boolean esValida() {
+        return titulo != null && !titulo.trim().isEmpty() &&
+                categoria != null && !categoria.trim().isEmpty() &&
+                propietario != null && !propietario.trim().isEmpty();
+    }
+
+    // Regla de negocio en el modelo: valida las restricciones según la modalidad de compartir
+    public boolean cumpleReglaModalidad() {
+        if (modalidad == Modalidad.PRESTAMO) {
+            return duracionMaxDias >= 0;
+        }
+        return true;
     }
 }
